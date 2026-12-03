@@ -1,10 +1,12 @@
-# Release ビルドの計測
+# Benchmarking Release builds
 
-比較対象は [reflex-native-app-demo](https://github.com/kazutoyo/reflex-native-app-demo/tree/e5d9595d9db112dc30948b96b84015e440f19baf) の SwiftUI・Jetpack Compose 版です。端末はプラットフォームごとに同一の simlock リースを使い、位置情報を拒否した状態で計測します。[シェーダー追加後の起動時間](STARTUP-TGFX.md)と[追加前の比較結果](RESULTS.md)を参照できます。
+English | [日本語](README.ja.md)
+
+The baseline is the SwiftUI and Jetpack Compose apps from [reflex-native-app-demo](https://github.com/kazutoyo/reflex-native-app-demo/tree/e5d9595d9db112dc30948b96b84015e440f19baf). Use the same simlock device lease for both apps on each platform and deny location access before measuring. See the [startup results after adding shaders](STARTUP-TGFX.md) and the [earlier comparison](RESULTS.md).
 
 ## iOS
 
-SwiftUI 版と Nitro UI 版の Release アプリを、借用した同じ iOS シミュレータにインストールします。両アプリで位置情報を拒否します。XCTest は拒否画面の表示を確認し、プロセスを終了してからの起動を各10回測定します。
+Install both Release apps on the same leased iOS simulator. Deny location access for both apps. XCTest checks for the location-denied screen, then measures ten launches per app after terminating the process between trials.
 
 ```sh
 simlock simctl privacy "$device" revoke location dev.kazutoyo.reflexweather
@@ -17,21 +19,21 @@ xcodebuild -project benchmarks/ios/WeatherBenchmark.xcodeproj \
   -only-testing:WeatherBenchmark/WeatherBenchmark/testNitroUILaunch test
 ```
 
-simlock のリースに `SIMLOCK_IOS_DEVICE_SET` が含まれる場合は、Xcode 27 の `-DVTSimulatorSetLocation` をリースの値に設定します。起動指標は `XCTApplicationLaunchMetric(waitUntilResponsive: true)` です。
+If the simlock lease includes `SIMLOCK_IOS_DEVICE_SET`, pass that value to Xcode 27 with `-DVTSimulatorSetLocation`. The startup metric is `XCTApplicationLaunchMetric(waitUntilResponsive: true)`.
 
-実機では「設定 → デベロッパ」で UI オートメーションを有効にし、端末のロックを解除します。同じ端末向けに署名した両アプリの Release ビルドを simlock でインストールします。計測用の Xcode プロジェクトも同じ端末向けに署名し、上記の起動テストを `-destination "platform=iOS,id=$device"` で実行します。位置情報の初回確認が表示された場合、XCTest は計測前に拒否し、拒否画面が表示されたことを確認します。
+On a physical device, enable UI Automation under Settings → Developer and unlock the device. Use simlock to install the two Release builds signed for that device. Sign the benchmark Xcode project for the same device and run the launch tests above with `-destination "platform=iOS,id=$device"`. If a location prompt appears on first launch, XCTest denies the request and verifies the location-denied screen before measuring.
 
 ## Android
 
-比較用に用意した Compose 版のチェックアウトに [compose-r8.patch](compose-r8.patch) を適用します。ABI を arm64 に絞り、Nitro UI 版と同様に R8 とリソース縮小を有効にします。Compose 版の Release APK をテスト用の鍵で署名し、両方の APK をスクリプトへ渡すと、同じ端末で各10回を交互に計測します。ローカルでは `$device` に simlock のリースが返した `device.address` を設定します。
+Apply [compose-r8.patch](compose-r8.patch) to the Compose baseline checkout. Build for arm64 with R8 and resource shrinking enabled to match the Nitro UI build. Sign the Compose Release APK with a test key and pass both APKs to the script. It alternates the two apps for ten trials each on the same device. For a local run, set `$device` to the `device.address` from the simlock lease.
 
 ```sh
 ANDROID_SERIAL="$device" benchmarks/android-startup.sh "$lease" /path/to/compose-release-signed.apk \
   /path/to/nitro-ui-release.apk > /tmp/weather-android.csv
 ```
 
-起動時間は force-stop 後の `am start -W` の `TotalTime`、メモリは起動完了の2秒後の `dumpsys meminfo` の TOTAL PSS です。アプリサイズは署名済み APK のファイルサイズを使います。
+Startup time is `TotalTime` from `am start -W` after a force-stop. Memory is TOTAL PSS from `dumpsys meminfo`, sampled two seconds after startup. Android build size is the size of the signed APK.
 
-## 試行データ
+## Raw data
 
-iOS の測定値は `xcrun xcresulttool get test-results metrics --path /tmp/weather-benchmark.xcresult` で取得できます。アプリサイズはシミュレータ用 `.app` 内の通常ファイルのバイト数を合計します。
+Export iOS measurements with `xcrun xcresulttool get test-results metrics --path /tmp/weather-benchmark.xcresult`. The iOS build size is the sum of the sizes of regular files in the simulator `.app` bundle.

@@ -70,7 +70,7 @@ Release ビルドのコールド起動時間の中央値です。各行の両ア
 | iPhone 17 シミュレータ | SwiftUI 2,612 ms | 2,545 ms |
 | Pixel 9 エミュレータ | Jetpack Compose 977 ms | 1,191 ms |
 
-位置情報を拒否した状態で起動したため、天気の取得とシェーダーの描画は計測に含まれません。iPhone 15 Pro では10回中 SwiftUI が8件、Nitro UI が7件の測定値を取得できました。Pixel 7 では Nitro UI の1回目が 2.37 秒でした。[計測レポートと試行データ](benchmarks/STARTUP-TGFX.md)、[再計測の手順](benchmarks/README.md)、[シェーダー追加前の計測結果](benchmarks/RESULTS.md)を参照できます。
+位置情報を拒否した状態で起動したため、天気の取得とシェーダーの描画は計測に含まれません。iPhone 15 Pro では10回中 SwiftUI が8件、Nitro UI が7件の測定値を取得できました。Pixel 7 では Nitro UI の1回目が 2.37 秒でした。[計測レポートと試行データ](benchmarks/STARTUP-TGFX.ja.md)、[再計測の手順](benchmarks/README.ja.md)、[シェーダー追加前の計測結果](benchmarks/RESULTS.ja.md)を参照できます。
 
 ## 互換性
 

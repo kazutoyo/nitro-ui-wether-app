@@ -1,66 +1,68 @@
-# Nitro UI とネイティブ版のコールド起動比較
+# Nitro UI versus native cold startup after adding weather shaders
 
-2026年12月3日に、天気シェーダー追加後の Nitro UI 0.3.0（`nitro-ui-tgfx@0.4.0`）と、[元の SwiftUI・Jetpack Compose 版](https://github.com/kazutoyo/reflex-native-app-demo/tree/e5d9595d9db112dc30948b96b84015e440f19baf) の Release ビルドを比較しました。
+English | [日本語](STARTUP-TGFX.ja.md)
 
-## 起動時間の中央値
+On December 3, 2026, we compared Release builds of Nitro UI 0.3.0 with `nitro-ui-tgfx@0.4.0` against the [original SwiftUI and Jetpack Compose apps](https://github.com/kazutoyo/reflex-native-app-demo/tree/e5d9595d9db112dc30948b96b84015e440f19baf).
 
-| 計測環境 | ネイティブ版 | Nitro UI | Nitro UI の差 |
+## Median startup time
+
+| Environment | Native app | Nitro UI | Nitro UI difference |
 | --- | ---: | ---: | ---: |
-| iPhone 15 Pro 実機（再計測） | SwiftUI 262.2 ms | 250.3 ms | 4.5%短い |
-| Pixel 7 実機 | Compose 150 ms | 121.5 ms | 19%短い |
-| iPhone 17 シミュレータ | SwiftUI 2,612 ms | 2,545 ms | 2.5%短い |
-| Pixel 9 エミュレータ | Compose 977 ms | 1,191 ms | 21.9%長い |
+| iPhone 15 Pro (repeat run) | SwiftUI 262.2 ms | 250.3 ms | 4.5% shorter |
+| Pixel 7 | Compose 150 ms | 121.5 ms | 19% shorter |
+| iPhone 17 simulator | SwiftUI 2,612 ms | 2,545 ms | 2.5% shorter |
+| Pixel 9 emulator | Compose 977 ms | 1,191 ms | 21.9% longer |
 
-iPhone 15 Pro の再計測では SwiftUI で8件、Nitro UI で7件の値を取得できました。Pixel 7 では Nitro UI の初回が 2,371 ms、残り9回が 114〜131 ms でした。
+XCTest returned eight SwiftUI values and seven Nitro UI values in the repeat run on the iPhone 15 Pro. On the Pixel 7, the first Nitro UI trial took 2,371 ms and the remaining nine took 114–131 ms.
 
-## 共通の計測条件
+## Measurement conditions
 
-各環境で両アプリに同じ端末を使いました。位置情報を拒否し、アプリのプロセスを終了した状態から1計測につき各アプリを10回起動しました。端末の再起動や OS のキャッシュ消去は行っていません。この条件では天気の取得や背景シェーダーの描画は実行されません。iOS と Android では起動指標が異なるため、差は同じ行のアプリ間で比較します。
+Both apps ran on the same device within each environment. Each run attempted ten launches per app with location access denied and the app process terminated between trials. The operating system caches stayed in place and the devices stayed powered on. These conditions exclude weather fetches and background shader rendering. iOS and Android use different startup metrics, so compare apps within each row.
 
 ## iOS
 
-### iPhone 15 Pro 実機
+### iPhone 15 Pro
 
-iOS 27.2.1 で、操作可能な初回フレームまでを XCTest の `XCTApplicationLaunchMetric(waitUntilResponsive: true)` で測りました。どちらの回も、Nitro UI、SwiftUI の順で各10回を起動しました。再計測では、計測を停止してからアプリを終了するようテストを変更しました。
+On iOS 27.2.1, XCTest measured the time to the first responsive frame using `XCTApplicationLaunchMetric(waitUntilResponsive: true)`. Both runs attempted ten launches for Nitro UI, then ten for SwiftUI. For the repeat run, the test stopped measuring before terminating the app.
 
-| 計測 | SwiftUI 中央値 | Nitro UI 中央値 |
+| Run | SwiftUI median | Nitro UI median |
 | --- | ---: | ---: |
-| 初回 | 246.0 ms（5件） | 229.8 ms（4件） |
-| 再計測 | 262.2 ms（8件） | 250.3 ms（7件） |
+| Initial | 246.0 ms (5 values) | 229.8 ms (4 values) |
+| Repeat | 262.2 ms (8 values) | 250.3 ms (7 values) |
 
-再計測の中央値では Nitro UI が 11.9 ms（4.5%）短く、範囲は SwiftUI が 248.1〜307.7 ms、Nitro UI が 243.8〜295.7 ms でした。XCTest が値を返した試行を集計し、値のなかった試行は CSV に空欄で残しています。試行の欠測があるため、この差は参考値です。 [iPhone 15 Pro の試行データ](results/ios-startup-tgfx-iphone15-pro.csv)
+The Nitro UI median was 11.9 ms (4.5%) shorter in the repeat run. SwiftUI ranged from 248.1 to 307.7 ms and Nitro UI from 243.8 to 295.7 ms. The medians use the timings returned by XCTest. Blank cells in the CSV mark trials with missing values, so treat the difference as indicative. [iPhone 15 Pro trial data](results/ios-startup-tgfx-iphone15-pro.csv)
 
-### iPhone 17 シミュレータ
+### iPhone 17 simulator
 
-Apple M2 Max 搭載 Mac の iPhone 17 シミュレータ（iOS 27.2）で、操作可能な初回フレームまでを XCTest の `XCTApplicationLaunchMetric(waitUntilResponsive: true)` で測りました。Nitro UI、SwiftUI の順で各10回を測定しました。
+On an Apple M2 Max Mac, XCTest measured the time to the first responsive frame in the iPhone 17 simulator (iOS 27.2) using `XCTApplicationLaunchMetric(waitUntilResponsive: true)`. The test measured ten Nitro UI launches, then ten SwiftUI launches.
 
-| アプリ | 中央値 | 最小〜最大 |
+| App | Median | Range |
 | --- | ---: | ---: |
-| SwiftUI | 2,612 ms | 2,536〜2,748 ms |
-| Nitro UI | 2,545 ms | 2,273〜3,268 ms |
+| SwiftUI | 2,612 ms | 2,536–2,748 ms |
+| Nitro UI | 2,545 ms | 2,273–3,268 ms |
 
-この計測では Nitro UI の中央値が約66 ms（2.5%）短く、試行間のばらつきは SwiftUI より大きくなりました。 [iOS の試行データ](results/ios-startup-tgfx.csv)
+Nitro UI's median was about 66 ms (2.5%) shorter, with more variation between trials. [iPhone 17 trial data](results/ios-startup-tgfx.csv)
 
 ## Android
 
-Pixel 7 実機と、同じ Mac 上の Pixel 9 エミュレータで測定しました。どちらも Android 16（API 36）です。両アプリの arm64 Release APK で R8 とリソース縮小を有効にしました。起動時間は `am start -W` の `TotalTime`、PSS は初回表示の2秒後に取得しました。各端末で両アプリを交互に起動し、試行ごとに起動順を入れ替えました。
+Measurements used a physical Pixel 7 and a Pixel 9 emulator on the same Mac, both running Android 16 (API 36). Both arm64 Release APKs used R8 and resource shrinking. Startup time is `TotalTime` from `am start -W`. PSS was sampled two seconds after first display. The test alternated between apps on each device and reversed the launch order for each successive pair.
 
-### Pixel 7 実機
+### Pixel 7
 
-| アプリ | 起動中央値 | 最小〜最大 | PSS 中央値 |
+| App | Median startup | Range | Median PSS |
 | --- | ---: | ---: | ---: |
-| Jetpack Compose | 150 ms | 130〜163 ms | 64.48 MiB |
-| Nitro UI | 121.5 ms | 114〜2,371 ms | 117.15 MiB |
+| Jetpack Compose | 150 ms | 130–163 ms | 64.48 MiB |
+| Nitro UI | 121.5 ms | 114–2,371 ms | 117.15 MiB |
 
-Nitro UI の起動中央値は 28.5 ms（19%）短く、PSS は約82%大きくなりました。Nitro UI は1回目が 2,371 ms、残り9回は 114〜131 ms でした。表には有効な10回すべてを含めています。計測をやり直す前に、Android がコールド起動を確認できず `TotalTime` を返さなかった試行が1回ありました。 [Pixel 7 の試行データ](results/android-startup-tgfx-pixel7.csv)
+Nitro UI's median startup was 28.5 ms (19%) shorter and its median PSS was about 82% higher. Its first trial took 2,371 ms and the other nine took 114–131 ms. The table includes all ten valid trials. Before restarting the benchmark, one attempt returned no `TotalTime` because Android could not confirm a cold launch. [Pixel 7 trial data](results/android-startup-tgfx-pixel7.csv)
 
-### Pixel 9 エミュレータ
+### Pixel 9 emulator
 
-| アプリ | 起動中央値 | 最小〜最大 | PSS 中央値 |
+| App | Median startup | Range | Median PSS |
 | --- | ---: | ---: | ---: |
-| Jetpack Compose | 977 ms | 161〜2,891 ms | 26.63 MiB |
-| Nitro UI | 1,191 ms | 178〜14,583 ms | 60.54 MiB |
+| Jetpack Compose | 977 ms | 161–2,891 ms | 26.63 MiB |
+| Nitro UI | 1,191 ms | 178–14,583 ms | 60.54 MiB |
 
-エミュレータでは試行間のばらつきが大きく、Nitro UI の最大値は約14.6秒でした。全試行を集計に含めています。 [Pixel 9 の試行データ](results/android-startup-tgfx-pixel9-emulator.csv)
+Emulator timings varied widely across trials. The longest Nitro UI trial took about 14.6 seconds. The table includes every trial. [Pixel 9 trial data](results/android-startup-tgfx-pixel9-emulator.csv)
 
-[計測手順](README.md)と[シェーダー追加前の比較結果](RESULTS.md)も参照できます。
+See the [benchmark procedure](README.md) and the [comparison before adding shaders](RESULTS.md).
