@@ -1,0 +1,26 @@
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+index c133364..77fdbf3 100644
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -11,6 +11,7 @@ android {
+     applicationId = "dev.kazutoyo.reflexweather"
+     minSdk = 33
+     targetSdk = 36
++    ndk { abiFilters += "arm64-v8a" }
+     versionCode = 1
+     versionName = "1.0"
+   }
+@@ -21,6 +22,13 @@ android {
+   }
+ 
+   buildFeatures { compose = true }
++  buildTypes {
++    getByName("release") {
++      isMinifyEnabled = true
++      isShrinkResources = true
++      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
++    }
++  }
+ }
+ 
+ dependencies {

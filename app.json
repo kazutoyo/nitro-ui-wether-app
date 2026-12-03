@@ -1,0 +1,6 @@
+{
+  "name": "NitroWeather",
+  "modules": [
+    "Modules/*"
+  ]
+}

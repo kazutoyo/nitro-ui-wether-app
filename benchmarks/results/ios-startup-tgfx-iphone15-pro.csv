@@ -1,0 +1,41 @@
+run,app,trial,responsive_first_frame_ms
+initial,Nitro UI,1,277.900
+initial,Nitro UI,2,212.379
+initial,Nitro UI,3,
+initial,Nitro UI,4,
+initial,Nitro UI,5,
+initial,Nitro UI,6,231.585
+initial,Nitro UI,7,
+initial,Nitro UI,8,
+initial,Nitro UI,9,
+initial,Nitro UI,10,228.026
+initial,SwiftUI,1,245.995
+initial,SwiftUI,2,261.672
+initial,SwiftUI,3,
+initial,SwiftUI,4,
+initial,SwiftUI,5,239.485
+initial,SwiftUI,6,246.632
+initial,SwiftUI,7,
+initial,SwiftUI,8,
+initial,SwiftUI,9,
+initial,SwiftUI,10,243.995
+repeat,Nitro UI,1,245.921
+repeat,Nitro UI,2,295.721
+repeat,Nitro UI,3,
+repeat,Nitro UI,4,244.491
+repeat,Nitro UI,5,250.304
+repeat,Nitro UI,6,284.169
+repeat,Nitro UI,7,
+repeat,Nitro UI,8,
+repeat,Nitro UI,9,243.761
+repeat,Nitro UI,10,293.243
+repeat,SwiftUI,1,305.676
+repeat,SwiftUI,2,249.165
+repeat,SwiftUI,3,307.691
+repeat,SwiftUI,4,
+repeat,SwiftUI,5,253.990
+repeat,SwiftUI,6,248.128
+repeat,SwiftUI,7,293.588
+repeat,SwiftUI,8,
+repeat,SwiftUI,9,256.587
+repeat,SwiftUI,10,267.818

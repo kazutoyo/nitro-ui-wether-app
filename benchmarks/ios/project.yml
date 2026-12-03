@@ -1,0 +1,32 @@
+name: WeatherBenchmark
+options:
+  deploymentTarget:
+    iOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  BenchmarkHost:
+    type: application
+    platform: iOS
+    sources: [Host]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.kazutoyo.nitroweather.benchmark
+  WeatherBenchmark:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: BenchmarkHost
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.kazutoyo.nitroweather.benchmark.tests
+schemes:
+  WeatherBenchmark:
+    build:
+      targets:
+        BenchmarkHost: all
+        WeatherBenchmark: [test]
+    test:
+      targets: [WeatherBenchmark]
+      parallelizeBuild: false

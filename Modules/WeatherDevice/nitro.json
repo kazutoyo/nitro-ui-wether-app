@@ -1,0 +1,22 @@
+{
+  "environment": "bare",
+  "cxxNamespace": [
+    "app",
+    "weatherdevice"
+  ],
+  "apple": {
+    "moduleName": "WeatherDevice"
+  },
+  "android": {
+    "namespace": [
+      "app",
+      "weatherdevice"
+    ],
+    "cxxLibName": "WeatherDevice"
+  },
+  "ignorePaths": [
+    "**/node_modules",
+    "**/.build",
+    "**/.swiftpm"
+  ]
+}

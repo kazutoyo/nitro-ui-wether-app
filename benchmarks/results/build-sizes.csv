@@ -1,0 +1,6 @@
+platform,app,configuration,bytes
+ios,SwiftUI,Release simulator arm64+x86_64 .app,2126016
+ios,Nitro UI,Release simulator arm64+x86_64 .app,45493556
+android,Jetpack Compose,Release arm64 R8+resource shrinking signed APK,2305155
+android,Nitro UI,Release arm64 R8+resource shrinking signed APK,28519094
+android,Jetpack Compose,Upstream default Release signed APK,45471465

@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "app-weatherdevice": "workspace:*",
+    "nitro-ui-cli": "0.3.0",
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-navigation": "0.3.0",
+    "nitro-ui-renderer": "0.3.0",
+    "nitro-ui-tgfx": "0.4.0",
+    "react": "19.3.0"
+  },
+  "workspaces": [
+    "Modules/*"
+  ],
+  "name": "nitro-ui-weather",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "nitro-ui prepare",
+    "start": "nitro-ui start",
+    "ios": "nitro-ui ios",
+    "android": "nitro-ui android",
+    "typecheck": "tsc --noEmit",
+    "test": "bun tests/shared-suite.ts"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "7.0.2"
+  }
+}
